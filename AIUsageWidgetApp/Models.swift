@@ -18,13 +18,20 @@ enum AIProvider: String, CaseIterable, Identifiable {
     }
 }
 
-struct AIUsage: Identifiable {
+/// Fonte dos dados de uso
+enum UsageSource: String, Codable {
+    case local   // lido do app local
+    case manual  // configurado manualmente pelo usuário
+}
+
+struct AIUsage: Identifiable, Codable {
     let id: AIProvider
     let provider: AIProvider
     let used: Int
     let limit: Int
     let unit: String
     let updatedAt: Date
+    let source: UsageSource
 
     var fraction: Double {
         guard limit > 0 else { return 0 }
@@ -34,20 +41,13 @@ struct AIUsage: Identifiable {
     var remaining: Int {
         max(limit - used, 0)
     }
+
+    var isLimitReal: Bool {
+        source == .local
+    }
 }
 
-extension AIUsage {
-    static let placeholder = AIUsage(
-        id: .claude,
-        provider: .claude,
-        used: 12000,
-        limit: 45000,
-        unit: "tokens",
-        updatedAt: Date()
-    )
-}
-
-struct AIUsageSnapshot {
+struct AIUsageSnapshot: Codable {
     let entries: [AIUsage]
     let updatedAt: Date
 }

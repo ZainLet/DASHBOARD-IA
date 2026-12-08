@@ -10,10 +10,15 @@ struct AIUsageWidgetEntryView: View {
                 .font(.headline)
 
             if entry.snapshot.entries.isEmpty {
-                Text("Sem dados ainda.")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Sem dados ainda.")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                    Text("Configure limites em Configurações.")
+                        .font(.caption2)
+                        .foregroundColor(.secondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 ForEach(entry.snapshot.entries) { usage in
                     VStack(alignment: .leading, spacing: 2) {
@@ -28,10 +33,24 @@ struct AIUsageWidgetEntryView: View {
                         }
                         ProgressView(value: usage.fraction)
                             .progressViewStyle(.linear)
+                        HStack {
+                            Text("\(formatNumber(usage.used)) / \(formatNumber(usage.limit)) \(usage.unit)")
+                                .font(.caption2)
+                                .foregroundColor(.secondary)
+                            Spacer()
+                            Image(systemName: usage.source == .manual ? "pencil.circle" : "checkmark.circle")
+                                .font(.caption2)
+                                .foregroundColor(usage.source == .manual ? .orange : .green)
+                        }
                     }
                 }
             }
         }
         .padding()
+    }
+
+    private func formatNumber(_ n: Int) -> String {
+        if n >= 1000 { return "\(n / 1000)k" }
+        return "\(n)"
     }
 }
