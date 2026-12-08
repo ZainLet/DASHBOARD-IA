@@ -30,8 +30,8 @@ struct GoogleUsageProvider: AIUsageProvider {
         }
 
         if httpResponse.statusCode == 403 || httpResponse.statusCode == 429 {
-            // Chave inválida ou excedeu quota - pode tentar extrair detalhes do erro
-            throw LocalUsageError.dataNotFound
+            // Chave inválida ou excedeu quota
+            throw LocalUsageError.invalidAPIKey
         }
 
         guard httpResponse.statusCode == 200 else {
@@ -40,6 +40,17 @@ struct GoogleUsageProvider: AIUsageProvider {
 
         // A API do Google não expõe diretamente "quota restante" por chave
         // Geralmente é via Google Cloud Monitoring
-        return nil
+        // Retornamos uma entrada com used 0 e limite manual configurado
+        let limit = ManualLimitsStore.shared.limit(for: .gemini) ?? 0
+
+        return AIUsage(
+            id: .gemini,
+            provider: .gemini,
+            used: 0,
+            limit: limit,
+            unit: "tokens",
+            updatedAt: Date(),
+            source: .manual // dados via API não disponíveis, usamos manual
+        )
     }
 }

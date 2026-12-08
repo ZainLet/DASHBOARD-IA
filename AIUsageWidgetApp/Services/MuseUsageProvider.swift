@@ -1,7 +1,7 @@
 import Foundation
 
 /// Provedor de uso via API do Muse (Meta).
-/// A API do Muse pode variar - este é um placeholder.
+/// A API do Muse pode não expor usage pública.
 struct MuseUsageProvider: AIUsageProvider {
     let provider: AIProvider = .muse
 
@@ -18,6 +18,7 @@ struct MuseUsageProvider: AIUsageProvider {
 
         // O Muse pode não ter uma API de usage pública.
         // Este provedor pode ser expandido quando a API for conhecida.
+        // Retornamos nil para indicar que não há dados.
         return nil
     }
 }
