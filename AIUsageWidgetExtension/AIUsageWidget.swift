@@ -10,6 +10,6 @@ struct AIUsageWidget: Widget {
         }
         .configurationDisplayName("Uso de IA")
         .description("Acompanhe o uso de Claude, Codex, Gemini e Muse.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }
