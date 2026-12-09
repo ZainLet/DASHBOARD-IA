@@ -575,6 +575,7 @@ final class SettingsWindowController: NSWindowController {
     private let keychain = KeychainStore.shared
     private let limits = ManualLimitsStore.shared
     private var keyFields: [AIProvider: NSTextField] = [:]
+    private var limitFields: [AIProvider: NSTextField] = [:]
     private var saveButtons: [AIProvider: NSButton] = [:]
     private var statusLabel: NSTextField!
 
