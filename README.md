@@ -1,19 +1,23 @@
-# AI Usage Widget (macOS)
+# AI Usage Widget & Dashboard (macOS)
 
-Projeto inicial de um app nativo macOS + WidgetKit para reunir limites e uso de Claude, Codex, Gemini e Muse.
+Aplicativo nativo para macOS voltado ao acompanhamento de limites e uso de provedores de IA (**Claude/Anthropic**, **Codex/OpenAI**, **Gemini/Google**, **Muse** e **Groq**).
 
-## Status atual
+## O que há no repositório
 
-Este diretório contém apenas o esqueleto inicial. Nenhuma integração com os provedores foi implementada, então o widget ainda não pode exibir dados reais. A disponibilidade de dados depende das APIs e do tipo de assinatura de cada serviço.
+O projeto possui duas implementações complementares:
 
-## Próximos passos
+### 1. App SwiftUI + WidgetKit (`AIUsageWidgetApp/` + `AIUsageWidgetExtension/`)
+- **Dashboard e Configurações (`Views/`):** acompanhamento visual por provedor, configuração de chaves de API e limites manuais (`ManualLimitsStore`).
+- **Armazenamento seguro:** chaves de API salvas no Keychain do macOS (`KeychainStore`) e compartilhadas via App Group (`group.com.zainlet.aiusagewidget`).
+- **Providers e polling automático:** consulta periódica a cada 15 minutos (`AIUsageStore`, `UsageService`), integrando endpoints de uso (`AnthropicUsageProvider`, `OpenAIUsageProvider`, `GoogleUsageProvider`, `MuseUsageProvider`) e providers locais (`ClaudeLocalProvider`, `CodexLocalProvider`, `GeminiLocalProvider`, `MuseLocalProvider`).
+- **Widget para macOS:** extensão WidgetKit (`AIUsageWidget.swift`, `AIUsageWidgetTimelineProvider.swift`) para Notification Center e Mesa.
+- Consulte [SETUP.md](SETUP.md) para o passo a passo de configuração dos targets e entitlements no Xcode.
 
-1. Definir os serviços exatos e os tipos de conta (por exemplo, assinatura ou API).
-2. Confirmar quais limites cada provedor expõe oficialmente.
-3. Criar o projeto Xcode com app macOS e extensão WidgetKit, incluindo App Group.
-4. Implementar e validar cada integração com credenciais guardadas no Keychain.
+### 2. App AppKit sem Xcode (`AIUsageApp/`)
+- Versão standalone em AppKit (`AIUsageApp/Contents/Resources/main.swift` + `Info.plist`) criada para rodar localmente sem depender de projeto Xcode ou conta Apple Developer.
+- Inclui suporte a Keychain (`com.zainlet.aiusage.apikeys`), monitoramento via API e limites manuais.
 
 ## Requisitos
 
-- macOS Sonoma ou posterior para colocar widgets na mesa; o Notification Center é suportado em versões compatíveis com WidgetKit.
-- Xcode para compilar e assinar o app.
+- macOS Sonoma (14) ou posterior para widgets na Mesa (Notification Center compatível com WidgetKit).
+- Xcode para compilar e assinar o app com extensão WidgetKit (`AIUsageWidgetApp`).
